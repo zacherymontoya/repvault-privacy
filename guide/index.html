@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepVault User Guide</title>
+<meta name="description" content="How to use RepVault, the private, offline workout tracker for Android: workouts, routines, progress, measurements and backups.">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #1c2230;
+    --muted: #5a6475;
+    --accent: #2563eb;
+    --gold: #b7860b;
+    --border: #e3e7ee;
+    --frame: #0e1117;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1420;
+      --surface: #161d2c;
+      --text: #e6e9f0;
+      --muted: #9aa4b5;
+      --accent: #6ea0ff;
+      --gold: #f2c94c;
+      --border: #263045;
+      --frame: #05070b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 16px 72px; }
+  header.top { display: flex; gap: 18px; align-items: center; margin-bottom: 8px; }
+  header.top img { width: 72px; height: 72px; border-radius: 18px; flex: none; }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 0; }
+  .tagline { color: var(--muted); margin: 4px 0 0; }
+  .intro {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 16px 20px; margin: 28px 0;
+  }
+  .intro p { margin: 0; }
+  nav.toc {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px; margin-bottom: 40px;
+  }
+  nav.toc h2 { font-size: 1rem; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  nav.toc ol { margin: 0; padding-left: 1.3em; columns: 2 220px; column-gap: 32px; }
+  nav.toc li { margin: 3px 0; break-inside: avoid; }
+  a { color: var(--accent); }
+  section { margin: 0 0 56px; scroll-margin-top: 16px; }
+  section > h2 { font-size: 1.5rem; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.1rem; margin: 22px 0 6px; }
+  ul, ol { padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; }
+  .split.two-shots { grid-template-columns: minmax(0, 1fr) 280px 280px; }
+  @media (max-width: 860px) { .split.two-shots { grid-template-columns: minmax(0, 1fr) 280px; } }
+  @media (max-width: 680px) { .split, .split.two-shots { grid-template-columns: 1fr; } }
+  figure { margin: 0; justify-self: center; width: 100%; max-width: 280px; }
+  figure img {
+    display: block; width: 100%; height: auto; border-radius: 22px;
+    border: 6px solid var(--frame); box-shadow: 0 10px 30px rgba(0,0,0,.25); background: #0e1117;
+  }
+  figcaption { color: var(--muted); font-size: .88rem; text-align: center; margin-top: 8px; }
+  .tip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; margin: 14px 0; font-size: .95rem;
+  }
+  .tip strong { color: var(--gold); }
+  kbd, .ui {
+    font: inherit; font-weight: 600; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0 6px; white-space: nowrap;
+  }
+  dl dt { font-weight: 600; margin-top: 14px; }
+  dl dd { margin: 4px 0 0; color: var(--text); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <img src="img/icon.webp" alt="RepVault app icon" width="72" height="72">
+    <div>
+      <h1>RepVault User Guide</h1>
+      <p class="tagline">The private, offline workout tracker for Android</p>
+    </div>
+  </header>
+
+  <div class="intro">
+    <p>RepVault keeps your training log on your phone, with no account, ads, tracking or internet connection. This guide covers every part of the app, from your first workout to backing up your data.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#start-workout">Starting a workout</a></li>
+      <li><a href="#logging-sets">Logging sets &amp; the rest timer</a></li>
+      <li><a href="#set-types">Set types &amp; RPE</a></li>
+      <li><a href="#during-workout">Changing a workout as you go</a></li>
+      <li><a href="#notification">Lock-screen controls</a></li>
+      <li><a href="#finishing">Finishing a workout</a></li>
+      <li><a href="#routines">Routines &amp; folders</a></li>
+      <li><a href="#exercises">The exercise library</a></li>
+      <li><a href="#progress">Progress charts &amp; records</a></li>
+      <li><a href="#history">Workout history</a></li>
+      <li><a href="#measure">Body measurements</a></li>
+      <li><a href="#profile">Profile &amp; muscle heatmap</a></li>
+      <li><a href="#calculators">Calculators</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#backup">Backups, export &amp; import</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+  </nav>
+
+  <section id="getting-started">
+    <h2>1. Getting started</h2>
+    <p>RepVault has five tabs along the bottom of the screen:</p>
+    <ul>
+      <li><strong>Profile</strong>: your weekly progress, muscle heatmap, calculators, settings and backups.</li>
+      <li><strong>History</strong>: every workout you've finished.</li>
+      <li><strong>Workout</strong>: start a workout and manage your routines. The app opens here.</li>
+      <li><strong>Exercises</strong>: the library of 960 exercises, with your charts and records for each.</li>
+      <li><strong>Measure</strong>: body weight, body fat, calories and body measurements.</li>
+    </ul>
+    <div class="tip"><strong>First thing to do:</strong> open <span class="ui">Profile</span> and scroll to <span class="ui">Settings &amp; Units</span> to choose pounds or kilograms, miles or kilometres, your theme and your default rest time.</div>
+    <p>When you first start a workout, Android asks whether RepVault can send notifications. Allow it to get the live workout timer and rest countdown on your lock screen.</p>
+  </section>
+
+  <section id="start-workout">
+    <h2>2. Starting a workout</h2>
+    <div class="split">
+      <div>
+        <p>On the <span class="ui">Workout</span> tab you can:</p>
+        <ul>
+          <li>Tap <span class="ui">Start an Empty Workout</span> to log freely and add exercises as you go.</li>
+          <li>Tap <span class="ui">Start Routine</span> on any routine to start with its exercises, sets and target weights already filled in.</li>
+          <li>Tap a routine card to preview its exercises before starting.</li>
+        </ul>
+        <p>RepVault comes with starter programs: Push / Pull / Legs, 5×5 Strength, an Upper / Lower split, a Full Body routine, and Cardio &amp; Mobility sessions. Edit them or build your own (see <a href="#routines">Routines &amp; folders</a>).</p>
+        <div class="tip"><strong>One workout at a time:</strong> if a workout is already running, tapping Start reopens it. Finish or discard it first to start a different one.</div>
+      </div>
+      <figure>
+        <img src="img/workout.webp" alt="Workout tab showing the Start an Empty Workout button and the Push / Pull / Legs routines" width="540" height="1115" loading="lazy">
+        <figcaption>The Workout tab</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="logging-sets">
+    <h2>3. Logging sets &amp; the rest timer</h2>
+    <div class="split">
+      <div>
+        <p>Each exercise in your workout shows one row per set:</p>
+        <dl>
+          <dt>Previous</dt>
+          <dd>What you lifted for that set last time, for example <em>185 × 8</em>. Tap it to copy those numbers into the set.</dd>
+          <dt>Weight &amp; reps</dt>
+          <dd>Already filled in from your last session or the routine. Tap to change them.</dd>
+          <dt>Rest</dt>
+          <dd>The rest time for that set. Tap to change it for just that set.</dd>
+          <dt>✓ Checkmark</dt>
+          <dd>Tap when you finish the set. RepVault checks it for a personal record and starts the rest timer.</dd>
+        </dl>
+        <p>When a set beats your best, it's marked <strong>NEW RECORD</strong> (weight, estimated one-rep max or volume). The bar at the top shows your workout time, the rest countdown, and your total sets and volume. Use <span class="ui">-15s</span>, <span class="ui">+15s</span> or <span class="ui">Skip</span> to adjust the rest, and your phone vibrates when it's over.</p>
+        <p>Tap <span class="ui">+ Add Set</span> under an exercise for an extra set, or <span class="ui">Add Exercise</span> at the bottom of the workout to add any exercise from the library.</p>
+        <div class="tip"><strong>Need another screen mid-workout?</strong> Tap the <span class="ui">⌄</span> arrow in the top-left corner, or press your phone's Back button. The workout shrinks to a bar above the tabs and keeps running. Tap the bar to return.</div>
+      </div>
+      <figure>
+        <img src="img/active.webp" alt="Active workout with two bench press sets marked NEW RECORD and the rest timer running" width="540" height="1115" loading="lazy">
+        <figcaption>Two new records and the rest timer running</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="set-types">
+    <h2>4. Set types &amp; RPE</h2>
+    <div class="split">
+      <div>
+        <p>Tap the set number to change what kind of set it is:</p>
+        <ul>
+          <li><strong>Normal</strong> (1, 2, 3…): your working sets.</li>
+          <li><strong>W: Warm-up</strong>: left out of your volume and personal records.</li>
+          <li><strong>D: Drop set</strong> and <strong>F: Failure</strong>: marked so you can see them in your history.</li>
+        </ul>
+        <p>The same menu lets you change that set's rest time or delete the set.</p>
+        <p><strong>RPE</strong> (rate of perceived exertion) records how hard a set felt, from 6 to 10. Tap the <span class="ui">RPE</span> cell on a set to choose a value.</p>
+      </div>
+      <figure>
+        <img src="img/set-menu.webp" alt="Set menu with Normal, Warm-Up, Drop Set and Failure set options, Edit Set Rest Time and Delete Set" width="540" height="1115" loading="lazy">
+        <figcaption>The set menu</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="during-workout">
+    <h2>5. Changing a workout as you go</h2>
+    <div class="split">
+      <div>
+        <p>Tap the <span class="ui">⋮</span> menu on any exercise to:</p>
+        <ul>
+          <li><strong>Move Up / Move Down</strong>: change the order, for example when a machine is busy.</li>
+          <li><strong>Edit Exercise Rest Time</strong>: set the rest for every set of that exercise.</li>
+          <li><strong>Generate Warm-Up Sets</strong>: add a warm-up ramp (empty bar, then 40%, 60% and 80% of your working weight).</li>
+          <li><strong>Barbell Plate Calculator</strong>: see exactly which plates to load.</li>
+          <li><strong>Link to Superset</strong>: group exercises you alternate between. Each superset gets its own colour.</li>
+          <li><strong>Remove Exercise</strong>.</li>
+        </ul>
+        <p>The three icons next to each exercise name are shortcuts for rest time, warm-up sets and the plate calculator. Tap the exercise name to open its instructions and history.</p>
+      </div>
+      <figure>
+        <img src="img/exercise-menu.webp" alt="Exercise menu with Move Up, Move Down, Edit Exercise Rest Time, Generate Warm-Up Sets, Barbell Plate Calculator, Link to Superset and Remove Exercise" width="540" height="1115" loading="lazy">
+        <figcaption>The exercise menu</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="notification">
+    <h2>6. Lock-screen controls</h2>
+    <p>While a workout is running, RepVault shows an ongoing notification with your workout timer, the rest countdown and the next set to do. Without unlocking your phone you can:</p>
+    <ul>
+      <li>tap <span class="ui">✓ Complete Set</span> to log the current set and start its rest timer,</li>
+      <li>tap <span class="ui">+15s Rest</span> or <span class="ui">Skip Rest</span> while resting.</li>
+    </ul>
+    <p>The notification goes away as soon as you finish or discard the workout. With <span class="ui">Keep Screen On During Workout</span> turned on in Settings, the screen also stays awake while the app is open during a workout.</p>
+  </section>
+
+  <section id="finishing">
+    <h2>7. Finishing a workout</h2>
+    <p>Tap <span class="ui">Finish</span> at the top of the workout. You'll see your completed sets and total volume before you confirm.</p>
+    <ul>
+      <li>Only <strong>completed</strong> sets are saved. Unchecked sets and exercises you skipped are left out.</li>
+      <li>If you started from a routine, tick <span class="ui">Update Routine Template</span> to save today's exercises, sets, weights and rest times back into that routine.</li>
+      <li>To throw a workout away, scroll to the bottom and tap <span class="ui">Cancel / Discard Workout</span>.</li>
+    </ul>
+  </section>
+
+  <section id="routines">
+    <h2>8. Routines &amp; folders</h2>
+    <div class="split">
+      <div>
+        <ul>
+          <li>Tap <span class="ui">+ Routine</span> to create a routine, or <span class="ui">⋮ → Edit Routine</span> on an existing one.</li>
+          <li>Add exercises, then set the <strong>sets</strong>, <strong>reps</strong>, <strong>weight</strong> and <strong>rest</strong> for each.</li>
+          <li>Use the <span class="ui">▲</span> / <span class="ui">▼</span> arrows to put exercises in the order you'll do them.</li>
+          <li>Tap the <span class="ui">🔗</span> link icon to put exercises in a superset.</li>
+          <li>The <strong>Set Rest Time for Entire Routine</strong> buttons apply one rest time to every exercise at once.</li>
+        </ul>
+        <p>Use <span class="ui">Folder</span> to group routines, for example by program. From a routine's <span class="ui">⋮</span> menu you can also duplicate or delete it.</p>
+        <div class="tip"><strong>Turn a good session into a routine:</strong> in <a href="#history">History</a>, open a workout's <span class="ui">⋮</span> menu and choose <span class="ui">Save as Routine Template</span>.</div>
+      </div>
+      <figure>
+        <img src="img/routine-editor.webp" alt="Edit Routine Template screen with sets, reps, weight and rest fields and reorder arrows for each exercise" width="540" height="1115" loading="lazy">
+        <figcaption>Editing a routine</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="exercises">
+    <h2>9. The exercise library</h2>
+    <div class="split two-shots">
+      <div>
+        <p>RepVault includes <strong>960 exercises</strong>: strength, cardio, stretching, plyometrics, powerlifting, Olympic lifts and strongman. They're all stored on your phone and work offline.</p>
+        <ul>
+          <li>Search by name, or filter by <strong>category</strong>, <strong>muscle group</strong> and <strong>equipment</strong>.</li>
+          <li>Tap <span class="ui">+ New</span> to create your own exercise.</li>
+          <li>Tap any exercise to open its detail page. The <strong>About</strong> tab shows which muscles it works (primary in red, secondary in gold), demonstration photos and step-by-step instructions.</li>
+        </ul>
+        <p>Each exercise also has <strong>History</strong>, <strong>Charts</strong> and <strong>Records</strong> tabs. See the next section.</p>
+      </div>
+      <figure>
+        <img src="img/exercises.webp" alt="Exercise library with search and category, muscle and equipment filters" width="540" height="1115" loading="lazy">
+        <figcaption>Search &amp; filters</figcaption>
+      </figure>
+      <figure>
+        <img src="img/exercise-about.webp" alt="Bench press detail page with muscle diagram, demonstration photos and instructions" width="540" height="1115" loading="lazy">
+        <figcaption>Muscles, photos &amp; instructions</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="progress">
+    <h2>10. Progress charts &amp; records</h2>
+    <div class="split two-shots">
+      <div>
+        <p>Open any exercise you've done to see your progress:</p>
+        <ul>
+          <li><strong>Charts</strong>: your estimated one-rep max, best set weight and total volume, session by session.</li>
+          <li><strong>Records</strong>: your best estimated one-rep max, heaviest weight and biggest single set. A rep-max table compares the weight RepVault predicts you can lift for 1 to 12 reps with your actual bests.</li>
+          <li><strong>History</strong>: every set you've logged for that exercise.</li>
+        </ul>
+        <p>Estimated one-rep maxes are calculated from your weight and reps, and adjusted for RPE when you log it.</p>
+      </div>
+      <figure>
+        <img src="img/exercise-charts.webp" alt="Charts tab with estimated one-rep max and best set weight climbing over five weeks" width="540" height="1115" loading="lazy">
+        <figcaption>Charts</figcaption>
+      </figure>
+      <figure>
+        <img src="img/exercise-records.webp" alt="Records tab with personal records and a table of predicted and actual rep maxes" width="540" height="1115" loading="lazy">
+        <figcaption>Records</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2>11. Workout history</h2>
+    <div class="split">
+      <div>
+        <p>The <span class="ui">History</span> tab shows your total workouts, total volume and number of personal records, then a card for each workout with its date, duration, volume, records and best set for each exercise.</p>
+        <ul>
+          <li>Search by workout or exercise name.</li>
+          <li>Tap a card to see every set.</li>
+          <li>Use the <span class="ui">⋮</span> menu to save the workout as a routine or delete it.</li>
+        </ul>
+        <p>Bodyweight sets with no added weight, like pull-ups, show as <strong>BW</strong>.</p>
+      </div>
+      <figure>
+        <img src="img/history.webp" alt="History tab with totals and workout cards listing best sets" width="540" height="1115" loading="lazy">
+        <figcaption>History</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="measure">
+    <h2>12. Body measurements</h2>
+    <div class="split">
+      <div>
+        <p>On the <span class="ui">Measure</span> tab you can track:</p>
+        <ul>
+          <li><strong>Core metrics</strong>: body weight, body fat percentage and daily calories.</li>
+          <li><strong>Body measurements</strong>: neck, shoulders, chest, biceps, forearms, waist, hips, thighs and calves (left and right where it applies).</li>
+        </ul>
+        <p>Tap <span class="ui">+ Log</span> or the <span class="ui">+</span> next to a metric to add an entry. Tap a metric to show its trend chart at the top.</p>
+      </div>
+      <figure>
+        <img src="img/measure.webp" alt="Measure tab with a body weight trend chart and latest body weight and body fat entries" width="540" height="1115" loading="lazy">
+        <figcaption>Body weight trend</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="profile">
+    <h2>13. Profile &amp; muscle heatmap</h2>
+    <div class="split">
+      <div>
+        <ul>
+          <li><strong>Workouts Per Week</strong> compares each week with your weekly goal. Green bars mean you hit it.</li>
+          <li><strong>Muscle Volume Heatmap</strong> colours a body diagram by how many working sets each muscle group got in the last 30 days: blue is low, orange moderate, red high. Below it is the set count for each muscle group.</li>
+        </ul>
+        <p>Use the heatmap to spot muscle groups you've been neglecting.</p>
+      </div>
+      <figure>
+        <img src="img/profile.webp" alt="Profile with weekly workout bars against a goal line and a coloured muscle heatmap" width="540" height="1115" loading="lazy">
+        <figcaption>Weekly goal &amp; heatmap</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="calculators">
+    <h2>14. Calculators</h2>
+    <div class="split">
+      <div>
+        <p>Open these from <span class="ui">Profile → Calculators</span>, or from any exercise during a workout:</p>
+        <dl>
+          <dt>Plates</dt>
+          <dd>Enter a target weight and choose your bar (45 lb Olympic, 35 lb women's, 25 lb EZ-bar or 55 lb squat bar; or the kg equivalents). RepVault shows the plates to load on each side.</dd>
+          <dt>Warm-Up</dt>
+          <dd>Builds a warm-up ramp up to your working weight. In a workout it can add those sets to the exercise in one tap.</dd>
+          <dt>1RM</dt>
+          <dd>Estimates your one-rep max from any weight and reps, with percentages for 1 to 12 reps.</dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/plate-calc.webp" alt="Barbell plate calculator showing two 45 lb plates per side for 225 lb" width="540" height="1115" loading="lazy">
+        <figcaption>Plate calculator: 225 lb</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="settings">
+    <h2>15. Settings</h2>
+    <div class="split">
+      <div>
+        <p>Under <span class="ui">Profile → Settings &amp; Units</span>:</p>
+        <ul>
+          <li><strong>Weight unit</strong>: pounds or kilograms. Everything converts automatically, including your history.</li>
+          <li><strong>Distance unit</strong> for cardio: miles or kilometres.</li>
+          <li><strong>Theme</strong>: Dark, OLED (pure black, which saves battery on OLED screens) or Light.</li>
+          <li><strong>Default rest time</strong>: 1:00, 1:30, 2:00 or 3:00 for new exercises.</li>
+          <li><strong>Weekly workout goal</strong>: 3 to 6 workouts.</li>
+          <li><strong>Keep Screen On During Workout</strong> and <strong>Auto-Start Rest Timer</strong>.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/settings.webp" alt="Settings and units: weight unit, distance unit, theme, default rest time, weekly goal and toggles" width="540" height="1115" loading="lazy">
+        <figcaption>Settings &amp; Units</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="backup">
+    <h2>16. Backups, export &amp; import</h2>
+    <div class="split">
+      <div>
+        <p>Your data is only on your phone, so back it up regularly. Under <span class="ui">Profile → Local Data &amp; CSV Backup</span>:</p>
+        <dl>
+          <dt>Backup JSON / Restore JSON</dt>
+          <dd>A full backup of your workouts, routines, folders, custom exercises, measurements and settings. Save it somewhere safe, such as Google Drive. Restoring adds the backup's data to the app, and restoring the same backup twice doesn't create duplicates.</dd>
+          <dt>Export CSV / Import CSV</dt>
+          <dd>Your workout log as a spreadsheet, for Excel or Google Sheets, or to bring in history from other apps that use the same CSV format.</dd>
+          <dt>Routines JSON / Routines CSV / Import Routines</dt>
+          <dd>Share or back up just your routines.</dd>
+        </dl>
+        <p>Every export opens Android's save screen, so you choose where the file goes. RepVault never uploads it anywhere.</p>
+      </div>
+      <figure>
+        <img src="img/backup.webp" alt="Local data and CSV backup card with export and import buttons, and the About and Credits card" width="540" height="1115" loading="lazy">
+        <figcaption>Backup &amp; export</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>17. FAQ</h2>
+    <dl>
+      <dt>Do I need an account or internet connection?</dt>
+      <dd>No. RepVault doesn't have accounts and doesn't use the internet. Everything works offline, including the exercise photos.</dd>
+      <dt>How do I move my data to a new phone?</dt>
+      <dd>On the old phone, use <span class="ui">Backup JSON</span> and save the file somewhere you can reach from the new phone, such as Google Drive. Install RepVault on the new phone and use <span class="ui">Restore JSON</span>. If Android's backup to your Google account is on, Android may also restore your data automatically when you set up the new phone.</dd>
+      <dt>What happens if I uninstall the app?</dt>
+      <dd>Your data is deleted along with it, unless you made a backup. Export a JSON backup first.</dd>
+      <dt>Can I switch between pounds and kilograms?</dt>
+      <dd>Yes, at any time in Settings. Your history converts automatically.</dd>
+      <dt>Why didn't a set count as a personal record?</dt>
+      <dd>Warm-up sets never count. Only completed working sets are compared with your previous bests.</dd>
+      <dt>Is my data private?</dt>
+      <dd>Yes. RepVault doesn't collect or share anything. See the <a href="../">privacy policy</a>.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    RepVault User Guide · <a href="../">Privacy Policy</a> · Questions or feedback: <a href="mailto:zmontoya94@gmail.com">zmontoya94@gmail.com</a>
+  </footer>
+</main>
+</body>
+</html>
