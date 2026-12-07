@@ -109,7 +109,7 @@
     <img src="img/icon.webp" alt="RepVault app icon" width="72" height="72">
     <div>
       <h1>RepVault User Guide</h1>
-      <p class="tagline">The private, offline workout tracker for Android · Updated for version 1.0.5</p>
+      <p class="tagline">The private, offline workout tracker for Android · Updated for version 1.0.6</p>
     </div>
   </header>
 
@@ -191,13 +191,13 @@
           <dt>✓ Checkmark</dt>
           <dd>Tap when you finish the set. RepVault checks it for a personal record and starts the rest timer.</dd>
         </dl>
-        <p>When a set beats your best, it's marked <strong>NEW RECORD</strong> (weight, estimated one-rep max or volume). The bar at the top shows your workout time, the rest countdown, and your total sets and volume. Use <span class="ui">-15s</span>, <span class="ui">+15s</span> or <span class="ui">Skip</span> to adjust the rest, and your phone vibrates when it's over.</p>
+        <p>When a set beats your best, it's marked <strong>NEW RECORD</strong> (weight, estimated one-rep max or volume). It also has to beat every set you've already finished in this workout, so a lighter set after a heavier one isn't a record. The bar at the top shows your workout time, the rest countdown, and your total sets and volume. Use <span class="ui">-15s</span>, <span class="ui">+15s</span> or <span class="ui">Skip</span> to adjust the rest, and your phone vibrates when it's over.</p>
         <p>Tap <span class="ui">+ Add Set</span> under an exercise for an extra set, or <span class="ui">Add Exercise</span> at the bottom of the workout to add any exercise from the library.</p>
         <div class="tip"><strong>Need another screen mid-workout?</strong> Tap the <span class="ui">⌄</span> arrow in the top-left corner, or press your phone's Back button. The workout shrinks to a bar above the tabs and keeps running. Tap the bar to return.</div>
       </div>
       <figure>
-        <img src="img/active.webp" alt="Active workout with two bench press sets marked NEW RECORD and the rest timer running" width="540" height="1115" loading="lazy">
-        <figcaption>Two new records and the rest timer running</figcaption>
+        <img src="img/active.webp" alt="Active workout: bench press sets of 190 and 195 lbs marked NEW RECORD, a following 190 lb set without a record, and the rest timer running" width="540" height="1115" loading="lazy">
+        <figcaption>Sets 1 and 2 are records; set 3 is lighter than set 2, so it isn't</figcaption>
       </figure>
     </div>
   </section>
@@ -360,6 +360,7 @@
           <li><strong>Body measurements</strong>: neck, shoulders, chest, biceps, forearms, waist, hips, thighs and calves (left and right where it applies).</li>
         </ul>
         <p>Tap <span class="ui">+ Log</span> or the <span class="ui">+</span> next to a metric to add an entry. Tap a metric to show its trend chart at the top.</p>
+        <p>Each metric only accepts realistic values. If you enter something out of range, such as a negative weight or body fat over 75%, RepVault shows the allowed range and <span class="ui">Save</span> stays off until you fix it. You can type a comma or a full stop for decimals.</p>
       </div>
       <figure>
         <img src="img/measure.webp" alt="Measure tab with a body weight trend chart and latest body weight and body fat entries" width="540" height="1115" loading="lazy">
@@ -463,7 +464,7 @@
       <dt>Can I switch between pounds and kilograms?</dt>
       <dd>Yes, at any time in Settings. Your history converts automatically.</dd>
       <dt>Why didn't a set count as a personal record?</dt>
-      <dd>Warm-up sets never count. Only completed working sets are compared with your previous bests.</dd>
+      <dd>Warm-up sets never count. Only completed working sets are compared with your previous bests. A set also has to beat the sets you already finished earlier in the same workout, so a lighter set after a heavier one won't be marked.</dd>
       <dt>Where does the exercise library come from?</dt>
       <dd>The exercise names, instructions and muscle data come from the open, public-domain <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> project. The muscle maps and all other artwork are original to RepVault.</dd>
       <dt>Is my data private?</dt>
