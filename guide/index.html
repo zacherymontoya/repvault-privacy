@@ -81,6 +81,26 @@
   dl dt { font-weight: 600; margin-top: 14px; }
   dl dd { margin: 4px 0 0; color: var(--text); }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+  @page { size: Letter; margin: 0.6in 0.6in 0.7in; }
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #f7f8fa; --text: #1c2230; --muted: #5a6475;
+      --accent: #2563eb; --gold: #8a6408; --border: #d9dee7; --frame: #0e1117;
+    }
+    html { scroll-behavior: auto; }
+    body { font-size: 11pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { max-width: none; padding: 0; }
+    a { text-decoration: none; }
+    nav.toc { break-after: page; margin-bottom: 0; }
+    section { margin: 0 0 28px; }
+    section > h2 { break-after: avoid; }
+    h3 { break-after: avoid; }
+    .split, .split.two-shots { grid-template-columns: minmax(0, 1fr) 210px; gap: 24px; }
+    .split.two-shots { grid-template-columns: minmax(0, 1fr) 190px 190px; gap: 18px; }
+    figure { max-width: 210px; break-inside: avoid; }
+    figure img { box-shadow: none; border-width: 4px; border-radius: 16px; }
+    .tip, dl dt, dl dd, li { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -130,6 +150,7 @@
       <li><strong>Exercises</strong>: the library of 960 exercises, with your charts and records for each.</li>
       <li><strong>Measure</strong>: body weight, body fat, calories and body measurements.</li>
     </ul>
+    <p>Your phone's Back button on any other tab takes you to the Workout tab. Pressing Back on the Workout tab closes the app. Nothing is lost, and a workout in progress keeps running.</p>
     <div class="tip"><strong>First thing to do:</strong> open <span class="ui">Profile</span> and scroll to <span class="ui">Settings &amp; Units</span> to choose pounds or kilograms, miles or kilometres, your theme and your default rest time.</div>
     <p>When you first start a workout, Android asks whether RepVault can send notifications. Allow it to get the live workout timer and rest countdown on your lock screen.</p>
   </section>
@@ -419,9 +440,11 @@
           <dd>Share or back up just your routines.</dd>
         </dl>
         <p>Every export opens Android's save screen, so you choose where the file goes. RepVault never uploads it anywhere.</p>
+        <h3>About &amp; Credits</h3>
+        <p>The last card on the Profile tab has <span class="ui">Rate RepVault</span> and <span class="ui">Share RepVault</span>, <span class="ui">Send Feedback</span> (opens an email with your app version and phone model filled in), a link back to this <span class="ui">User Guide</span>, the <span class="ui">Privacy Policy</span> and open-source <span class="ui">Licenses</span>.</p>
       </div>
       <figure>
-        <img src="img/backup.webp" alt="Local data and CSV backup card with export and import buttons, and the About and Credits card" width="540" height="1115" loading="lazy">
+        <img src="img/backup.webp" alt="Local data and CSV backup card with export and import buttons, and the About and Credits card with Rate, Share, Send Feedback, User Guide, Privacy Policy and Licenses buttons" width="540" height="1115" loading="lazy">
         <figcaption>Backup &amp; export</figcaption>
       </figure>
     </div>
@@ -441,12 +464,12 @@
       <dt>Why didn't a set count as a personal record?</dt>
       <dd>Warm-up sets never count. Only completed working sets are compared with your previous bests.</dd>
       <dt>Is my data private?</dt>
-      <dd>Yes. RepVault doesn't collect or share anything. See the <a href="../">privacy policy</a>.</dd>
+      <dd>Yes. RepVault doesn't collect or share anything. See the <a href="https://zacherymontoya.github.io/repvault-privacy/">privacy policy</a>.</dd>
     </dl>
   </section>
 
   <footer>
-    RepVault User Guide · <a href="../">Privacy Policy</a> · Questions or feedback: <a href="mailto:zmontoya94@gmail.com">zmontoya94@gmail.com</a>
+    RepVault User Guide · <a href="https://zacherymontoya.github.io/repvault-privacy/">Privacy Policy</a> · Questions or feedback: <a href="mailto:zmontoya94@gmail.com">zmontoya94@gmail.com</a>
   </footer>
 </main>
 </body>
